@@ -317,13 +317,14 @@ const ST_FLAGS = {
   china: () => '<rect width="60" height="36" fill="#ee1c25"/>' + stStar(10, 9, 5.4, "#ffff00") + stStar(20, 3.6, 1.8, "#ffff00", 5, 0.42, -60) + stStar(24, 7.2, 1.8, "#ffff00", 5, 0.42, -75) + stStar(24, 12.6, 1.8, "#ffff00", 5, 0.42, -100) + stStar(20, 16.2, 1.8, "#ffff00", 5, 0.42, -120),
   philippines: () => '<rect width="60" height="18" fill="#0038a8"/><rect y="18" width="60" height="18" fill="#ce1126"/><path d="M0 0 L31 18 L0 36 Z" fill="#fff"/><circle cx="10.5" cy="18" r="3.4" fill="#fcd116"/><g stroke="#fcd116" stroke-width="1.1">' + [0, 45, 90, 135, 180, 225, 270, 315].map(a => { const r = a * Math.PI / 180; return '<path d="M' + (10.5 + 4.2 * Math.cos(r)).toFixed(1) + ' ' + (18 + 4.2 * Math.sin(r)).toFixed(1) + ' L' + (10.5 + 6.6 * Math.cos(r)).toFixed(1) + ' ' + (18 + 6.6 * Math.sin(r)).toFixed(1) + '"/>'; }).join("") + '</g>' + stStar(3.2, 4, 1.6, "#fcd116") + stStar(3.2, 32, 1.6, "#fcd116") + stStar(25.5, 18, 1.6, "#fcd116"),
   southafrica: () => '<rect width="60" height="18" fill="#e03c31"/><rect y="18" width="60" height="18" fill="#001489"/><path d="M0 0 L22 18 L0 36 M22 18 H60" stroke="#fff" stroke-width="12" fill="none"/><path d="M0 0 L22 18 L0 36 M22 18 H60" stroke="#007749" stroke-width="7.2" fill="none"/><path d="M0 5.4 L15.6 18 L0 30.6 Z" fill="#ffb81c"/><path d="M0 8.6 L11.6 18 L0 27.4 Z" fill="#000"/>',
+  romania: () => stripesV(["#002b7f", "#fcd116", "#ce1126"]),
   japan: () => '<rect width="60" height="36" fill="#fff"/><circle cx="30" cy="18" r="10.8" fill="#bc002d"/>',
   taiwan: () => '<rect width="60" height="36" fill="#fe0000"/><rect width="30" height="18" fill="#000095"/>' + stStar(15, 9, 6.4, "#fff", 12, 0.6) + '<circle cx="15" cy="9" r="3.6" fill="#000095"/><circle cx="15" cy="9" r="3" fill="#fff"/>'
 };
 const ST_FLAG_LIST = [
   ["rainbow", "Rainbow flag"], ["tinorangatiratanga", "Tino Rangatiratanga"], ["unitedtribes", "United Tribes of NZ"], ["nz", "New Zealand"], ["silverfern", "Silver fern"], ["kiwi", "Kiwi flag"],
   ["samoa", "Samoa"], ["tonga", "Tonga"], ["fiji", "Fiji"], ["cookislands", "Cook Islands"], ["niue", "Niue"], ["tokelau", "Tokelau"], ["tuvalu", "Tuvalu"], ["kiribati", "Kiribati"], ["png", "Papua New Guinea"],
-  ["palestine", "Palestine"], ["australia", "Australia"], ["canada", "Canada"], ["norway", "Norway"], ["uk", "United Kingdom"], ["ireland", "Ireland"], ["scotland", "Scotland"],
+  ["palestine", "Palestine"], ["australia", "Australia"], ["canada", "Canada"], ["norway", "Norway"], ["uk", "United Kingdom"], ["ireland", "Ireland"], ["romania", "Romania"], ["scotland", "Scotland"],
   ["usa", "United States"], ["india", "India"], ["china", "China"], ["taiwan", "Taiwan"], ["philippines", "Philippines"], ["southafrica", "South Africa"], ["japan", "Japan"]
 ];
 ST_FLAG_LIST.forEach(([k, name]) => ST_ITEMS.push({ id: "flag_" + k, slot: "flag", name: name, price: 60, flag: k }));
@@ -1113,6 +1114,71 @@ ST_ITEMS.push(
   { id: "title_meri", slot: "title", name: "Meri Kirihimete", price: 150, col: "#1f7a4d" }
 );
 
+/* ---------- Romania ---------- */
+const RO_RED = "#c8102e";
+function caciula() {
+  // tall lambswool hat
+  let s = '<path d="M38 56 Q34 -40 100 -46 Q166 -40 162 56 Q100 46 38 56 Z" fill="#2b2a2e"/>';
+  [[56, 40], [76, 36], [100, 34], [124, 36], [144, 40], [52, 14], [72, 8], [94, 6], [116, 6], [138, 10], [150, 22], [58, -12], [80, -18], [104, -20], [126, -16], [144, -8], [74, -36], [100, -40], [124, -36]].forEach(([x, y], i) => {
+    s += '<path d="M' + (x - 5) + ' ' + y + ' q2 -6 6 -3 q4 3 -1 6" stroke="#4a484f" stroke-width="2.6" fill="none" stroke-linecap="round"/>';
+  });
+  return s + '<path d="M38 56 Q100 46 162 56" stroke="#1a191c" stroke-width="5" fill="none"/>';
+}
+function martisor() {
+  // red and white twisted cord, tied in a bow and pinned on the chest, with a little clover charm
+  let s = '<g transform="translate(70 238)">';
+  let a = "", b = "";
+  for (let i = 0; i < 6; i++) { const y = 4 + i * 5; a += '<path d="M' + (i % 2 ? -3 : 3) + ' ' + y + ' L' + (i % 2 ? 3 : -3) + ' ' + (y + 5) + '"/>'; b += '<path d="M' + (i % 2 ? 3 : -3) + ' ' + y + ' L' + (i % 2 ? -3 : 3) + ' ' + (y + 5) + '"/>'; }
+  s += '<g stroke-width="2.6" stroke-linecap="round"><g stroke="#fff">' + a + '</g><g stroke="' + RO_RED + '">' + b + '</g></g>';
+  s += '<path d="M0 3 Q-14 -10 -14 0 Q-14 8 0 3 Q14 -10 14 0 Q14 8 0 3" fill="none" stroke="' + RO_RED + '" stroke-width="2.6"/><path d="M0 3 Q-12 -6 -11 0 M0 3 Q12 -6 11 0" fill="none" stroke="#fff" stroke-width="1.4"/>';
+  s += '<circle r="3" cy="3" fill="' + RO_RED + '"/>';
+  // clover charm on the end of the cord
+  s += '<g transform="translate(0 39)"><circle cx="-3.4" cy="-3.4" r="3.6" fill="#3a9b4b"/><circle cx="3.4" cy="-3.4" r="3.6" fill="#3a9b4b"/><circle cx="-3.4" cy="3.4" r="3.6" fill="#3a9b4b"/><circle cx="3.4" cy="3.4" r="3.6" fill="#3a9b4b"/><circle r="1.6" fill="#ffd23f"/></g>';
+  return s + '</g>';
+}
+ST_ITEMS.push(
+  { id: "caciula", slot: "hat", name: "Căciulă (lambswool hat)", price: 140, svg: caciula },
+  { id: "martisor", slot: "neck", name: "Mărțișor", price: 60, svg: martisor },
+  { id: "robunting", slot: "twall", role: "periop", name: "Romanian tricolour bunting", price: 100 },
+  { id: "robear", slot: "buddy", name: "Carpathian brown bear", price: 300 },
+  { id: "rolynx", slot: "buddy", name: "Carpathian lynx", price: 300 },
+  { id: "rodog", slot: "buddy", name: "Carpathian shepherd dog", price: 300 },
+  { id: "ropelican", slot: "buddy", name: "Danube Delta pelican", price: 250 }
+);
+function stBuddyRomania(id) {
+  if (id === "robear") return '<g transform="translate(118 176)">' +
+    '<rect x="14" y="28" width="10" height="20" rx="4" fill="#4e3018"/><rect x="50" y="28" width="10" height="20" rx="4" fill="#4e3018"/>' +
+    '<ellipse cx="66" cy="20" rx="4" ry="3.5" fill="#5a3820"/><ellipse cx="38" cy="26" rx="30" ry="18" fill="#6b4423"/><ellipse cx="26" cy="12" rx="15" ry="9" fill="#6b4423"/>' +
+    '<rect x="22" y="30" width="10" height="18" rx="4" fill="#6b4423"/><rect x="42" y="30" width="10" height="18" rx="4" fill="#6b4423"/>' +
+    '<circle cx="-2" cy="6" r="4.8" fill="#6b4423"/><circle cx="12" cy="4" r="4.8" fill="#6b4423"/><circle cx="-2" cy="6" r="2.2" fill="#a0673a"/><circle cx="12" cy="4" r="2.2" fill="#a0673a"/>' +
+    '<circle cx="4" cy="16" r="13" fill="#6b4423"/><ellipse cx="-5" cy="22" rx="8" ry="5.5" fill="#c49a6c"/><ellipse cx="-11" cy="20" rx="3" ry="2.2" fill="#1a1a1a"/>' +
+    '<circle cx="0" cy="12" r="1.9" fill="#111"/><circle cx="9" cy="12" r="1.9" fill="#111"/><path d="M-9 25 q3 2 6 0" stroke="#3a2416" stroke-width="1.4" fill="none"/></g>';
+  if (id === "rolynx") return '<g transform="translate(124 182)">' +
+    '<path d="M44 20 Q52 16 52 8" stroke="#c9a26b" stroke-width="6" stroke-linecap="round" fill="none"/><path d="M52 10 Q53 7 52 5" stroke="#222" stroke-width="6" stroke-linecap="round" fill="none"/>' +
+    '<ellipse cx="26" cy="26" rx="22" ry="12" fill="#c9a26b"/><rect x="8" y="28" width="7" height="14" rx="3" fill="#c9a26b"/><rect x="18" y="30" width="7" height="12" rx="3" fill="#b38c58"/><rect x="34" y="28" width="7" height="14" rx="3" fill="#c9a26b"/><rect x="42" y="30" width="7" height="12" rx="3" fill="#b38c58"/>' +
+    [[18, 20], [28, 18], [38, 21], [22, 28], [33, 27], [43, 27], [13, 25]].map(([x, y]) => '<circle cx="' + x + '" cy="' + y + '" r="1.8" fill="#7a5a32"/>').join("") +
+    '<path d="M-5 8 L-4 -5 L5 2 Z M9 2 L18 -5 L19 8 Z" fill="#c9a26b"/><path d="M-4 -4 L-4.5 -9 M18 -4 L18.5 -9" stroke="#222" stroke-width="2.4" stroke-linecap="round"/><path d="M-3 5 L-3 0 L1 3 Z M11 3 L16 0 L16 5 Z" fill="#f2d8b0"/>' +
+    '<circle cx="7" cy="12" r="11.5" fill="#c9a26b"/><path d="M-6 14 Q-8 24 -2 24 Q4 26 7 22 Q10 26 16 24 Q22 24 20 14 Q16 22 7 19 Q-2 22 -6 14 Z" fill="#f2e6cf"/>' +
+    '<circle cx="3" cy="10" r="1.8" fill="#222"/><circle cx="11" cy="10" r="1.8" fill="#222"/><path d="M5.6 14 h2.8 l-1.4 1.8 Z" fill="#c96a6a"/>' +
+    '<path d="M-1 7 l-3 -1 M15 7 l3 -1" stroke="#7a5a32" stroke-width="1.2"/></g>';
+  if (id === "rodog") return '<g transform="translate(126 178)">' +
+    '<path class="st-tail" d="M38 28 Q56 26 52 8" stroke="#a9865a" stroke-width="9" stroke-linecap="round" fill="none"/>' +
+    '<ellipse cx="22" cy="32" rx="20" ry="13" fill="#c9a67a"/><path d="M6 24 Q22 16 40 24 Q30 28 22 27 Q12 28 6 24 Z" fill="#5f4a35"/>' +
+    '<rect x="6" y="34" width="8" height="12" rx="3" fill="#c9a67a"/><rect x="28" y="34" width="8" height="12" rx="3" fill="#c9a67a"/>' +
+    '<path d="M-2 4 L-4 -10 L6 0 Z M10 0 L16 -10 L16 4 Z" fill="#5f4a35"/>' +
+    '<circle cx="5" cy="13" r="12" fill="#c9a67a"/><path d="M-2 4 Q5 -2 12 4 Q8 8 5 8 Q2 8 -2 4 Z" fill="#5f4a35"/><ellipse cx="-5" cy="18" rx="8" ry="5" fill="#3e3128"/><circle cx="-11" cy="16" r="2.6" fill="#111"/>' +
+    '<circle cx="2" cy="10" r="2" fill="#222"/><circle cx="10" cy="10" r="2" fill="#222"/><path d="M-6 22 q2 6 5 2" fill="#ff7aa0"/>' +
+    '<rect x="0" y="22" width="13" height="4" rx="2" fill="#002b7f"/><rect x="4.3" y="22" width="4.3" height="4" fill="#fcd116"/><rect x="8.6" y="22" width="4.4" height="4" rx="1" fill="#ce1126"/></g>';
+  if (id === "ropelican") return '<g transform="translate(140 166)">' +
+    '<path d="M18 40 L16 54 M28 40 L30 54 M11 55 H20 M26 55 H35" stroke="#f08a3c" stroke-width="2.6" stroke-linecap="round"/>' +
+    '<ellipse cx="26" cy="30" rx="22" ry="14" fill="#fbf1ee"/><path d="M30 20 Q48 18 54 32 Q44 36 34 34 Z" fill="#ece4e2"/><path d="M42 26 Q54 26 58 38 Q50 38 44 34 Z" fill="#3a3a42"/>' +
+    '<path d="M12 26 Q2 18 6 6" stroke="#fbf1ee" stroke-width="10" stroke-linecap="round" fill="none"/>' +
+    '<circle cx="6" cy="4" r="7" fill="#fbf1ee"/><path d="M8 -3 Q4 -8 0 -5" stroke="#f3dcd2" stroke-width="2" fill="none"/>' +
+    '<path d="M2 6 Q-14 22 -30 10 L-30 8 Q-14 12 0 4 Z" fill="#f6b23c"/><path d="M1 3 L-32 8 L-30 10 L1 6 Z" fill="#e99a2c"/>' +
+    '<circle cx="6" cy="3" r="1.7" fill="#222"/><circle cx="6" cy="3" r="2.8" fill="none" stroke="#f6c9a0" stroke-width="1"/></g>';
+  return "";
+}
+
 // prices: everything is half its original price (rounded to the nearest 5)
 ST_ITEMS.forEach(it => { if (it.price) it.price = Math.max(5, Math.round(it.price / 10) * 5); });
 const ST_BY_ID = {};
@@ -1314,9 +1380,10 @@ function stTheatre(eq) {
     s += '<path d="M150 22 Q210 42 270 22 Q330 42 400 22" stroke="#555" stroke-width="1.2" fill="none"/>';
     for (let i = 0; i < 16; i++) { const x = 156 + i * 15, y = 22 + Math.abs(Math.sin((x - 150) / 120 * Math.PI)) * 16; s += '<circle class="st-lb ' + (i % 2 ? "a" : "b") + '" cx="' + x + '" cy="' + (y + 3) + '" r="3" fill="' + RAINBOW6[i % 6] + '"/>'; }
   }
-  if (eq.twall === "bunting") {
+  if (eq.twall === "bunting" || eq.twall === "robunting") {
+    const bc = eq.twall === "robunting" ? ["#002b7f", "#fcd116", "#ce1126"] : RAINBOW6;
     s += '<path d="M150 16 Q275 40 400 16" stroke="#666" stroke-width="1.2" fill="none"/>';
-    for (let i = 0; i < 11; i++) { const x = 156 + i * 22, y = 16 + Math.sin((x - 150) / 250 * Math.PI) * 12; s += '<path d="M' + (x - 8) + ' ' + (y + 1) + ' L' + (x + 8) + ' ' + (y + 1) + ' L' + x + ' ' + (y + 17) + ' Z" fill="' + RAINBOW6[i % 6] + '"/>'; }
+    for (let i = 0; i < 11; i++) { const x = 156 + i * 22, y = 16 + Math.sin((x - 150) / 250 * Math.PI) * 12; s += '<path d="M' + (x - 8) + ' ' + (y + 1) + ' L' + (x + 8) + ' ' + (y + 1) + ' L' + x + ' ' + (y + 17) + ' Z" fill="' + bc[i % bc.length] + '"/>'; }
   }
   s += stFlagOnWall(eq);
   // monitor on a stand
@@ -1413,7 +1480,7 @@ function stBg(id, eq) {
 }
 
 function stBuddy(id) {
-  const more = stBuddyMore(id); if (more) return more;
+  const more = stBuddyMore(id) || stBuddyRomania(id); if (more) return more;
   if (id === "dog") return '<g transform="translate(128 182)"><path class="st-tail" d="M30 26 Q46 18 44 4" stroke="#b8783e" stroke-width="6" stroke-linecap="round" fill="none"/><ellipse cx="20" cy="30" rx="18" ry="12" fill="#c98a4b"/><rect x="6" y="30" width="7" height="12" rx="3" fill="#c98a4b"/><rect x="26" y="30" width="7" height="12" rx="3" fill="#c98a4b"/><circle cx="4" cy="14" r="12" fill="#c98a4b"/><ellipse cx="-4" cy="18" rx="7" ry="5" fill="#f2d3b0"/><circle cx="-10" cy="16" r="2.6" fill="#222"/><circle cx="2" cy="10" r="2" fill="#222"/><path d="M10 4 Q18 4 14 18 Q8 12 10 4 Z" fill="#8a552c"/><path d="M-6 22 q2 6 5 2" fill="#ff7aa0"/><rect x="0" y="22" width="12" height="4" rx="2" fill="#e03a2f"/></g>';
   if (id === "kiwi") return '<g transform="translate(130 192)"><path d="M14 24 L12 30 M8 30 H16 M24 24 L26 30 M22 30 H30" stroke="#c98a4b" stroke-width="2.4" stroke-linecap="round"/><ellipse cx="20" cy="14" rx="20" ry="13" fill="#7a5532"/><path d="M6 10 q4 4 8 0 M14 16 q4 4 8 0 M24 8 q4 4 8 0" stroke="#5e3f22" stroke-width="2" fill="none"/><circle cx="2" cy="8" r="8" fill="#7a5532"/><circle cx="0" cy="6" r="1.8" fill="#111"/><path d="M-4 9 Q-22 18 -30 22" stroke="#e8d3a8" stroke-width="3" stroke-linecap="round" fill="none"/></g>';
   if (id === "cat") return '<g transform="translate(130 186)"><path class="st-tail" d="M34 34 Q50 30 46 14" stroke="#e08a2e" stroke-width="5" stroke-linecap="round" fill="none"/><ellipse cx="22" cy="28" rx="16" ry="12" fill="#f39a3a"/><circle cx="8" cy="14" r="11" fill="#f39a3a"/><path d="M0 8 L0 -4 L8 4 Z M16 8 L18 -4 L10 4 Z" fill="#f39a3a"/><circle cx="4" cy="13" r="1.8" fill="#222"/><circle cx="12" cy="13" r="1.8" fill="#222"/><path d="M6 18 q2 2 4 0" stroke="#222" stroke-width="1.2" fill="none"/><path d="M18 22 Q22 26 30 22 M16 30 Q22 34 32 30" stroke="#d97a1e" stroke-width="2" fill="none"/></g>';
