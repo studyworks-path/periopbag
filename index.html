@@ -13,7 +13,7 @@
 <meta name="apple-mobile-web-app-status-bar-style" content="default">
 <meta name="theme-color" content="#f6f3fb" media="(prefers-color-scheme: light)">
 <meta name="theme-color" content="#16141d" media="(prefers-color-scheme: dark)">
-<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Cdefs%3E%3ClinearGradient id='g' x1='0' x2='1'%3E%3Cstop offset='0' stop-color='%23e8384f'/%3E%3Cstop offset='.2' stop-color='%23f28c28'/%3E%3Cstop offset='.4' stop-color='%23f5c400'/%3E%3Cstop offset='.6' stop-color='%232fb35c'/%3E%3Cstop offset='.8' stop-color='%232d7fe0'/%3E%3Cstop offset='1' stop-color='%237a4fd0'/%3E%3C/linearGradient%3E%3C/defs%3E%3Crect width='64' height='64' rx='16' fill='url(%23g)'/%3E%3Cpath d='M26 14h12v12h12v12H38v12H26V38H14V26h12z' fill='%23fff'/%3E%3C/svg%3E">
+<link rel="icon" type="image/svg+xml" href="data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCA1MTIgNTEyIj4KPGRlZnM+PGxpbmVhckdyYWRpZW50IGlkPSJnIiB4MT0iMCIgeTE9IjAiIHgyPSIxIiB5Mj0iMSI+CjxzdG9wIG9mZnNldD0iMCIgc3RvcC1jb2xvcj0iI2U4Mzg0ZiIvPjxzdG9wIG9mZnNldD0iLjIiIHN0b3AtY29sb3I9IiNmMjhjMjgiLz48c3RvcCBvZmZzZXQ9Ii40IiBzdG9wLWNvbG9yPSIjZjVjNDAwIi8+PHN0b3Agb2Zmc2V0PSIuNiIgc3RvcC1jb2xvcj0iIzNmYWU0ZiIvPjxzdG9wIG9mZnNldD0iLjgiIHN0b3AtY29sb3I9IiMyZjdmZDgiLz48c3RvcCBvZmZzZXQ9IjEiIHN0b3AtY29sb3I9IiM4YTRiZDAiLz48L2xpbmVhckdyYWRpZW50PjwvZGVmcz4KPHJlY3Qgd2lkdGg9IjUxMiIgaGVpZ2h0PSI1MTIiIGZpbGw9InVybCgjZykiLz4KPGcgdHJhbnNmb3JtPSJyb3RhdGUoLTQ1IDI1NiAyNTYpIiBzdHJva2U9IiMxZDFiMjQiIHN0cm9rZS13aWR0aD0iMTYiIHN0cm9rZS1saW5lam9pbj0icm91bmQiIHN0cm9rZS1saW5lY2FwPSJyb3VuZCI+CjxyZWN0IHg9IjcwIiB5PSIyMzYiIHdpZHRoPSI3MCIgaGVpZ2h0PSI0MCIgcng9IjEwIiBmaWxsPSIjZmZmIi8+CjxyZWN0IHg9IjE0MCIgeT0iMjUyIiB3aWR0aD0iNDAiIGhlaWdodD0iOCIgZmlsbD0iI2ZmZiIvPgo8cmVjdCB4PSIxODAiIHk9IjE5NiIgd2lkdGg9IjIwMCIgaGVpZ2h0PSIxMjAiIHJ4PSIyMiIgZmlsbD0iI2ZmZiIvPgo8cmVjdCB4PSIyMTAiIHk9IjE5NiIgd2lkdGg9IjkwIiBoZWlnaHQ9IjEyMCIgZmlsbD0iI2ZmZDQwMCIvPgo8cmVjdCB4PSIzODAiIHk9IjIzNiIgd2lkdGg9IjM0IiBoZWlnaHQ9IjQwIiByeD0iNiIgZmlsbD0iI2ZmZiIvPgo8bGluZSB4MT0iNDE0IiB5MT0iMjU2IiB4Mj0iNDcyIiB5Mj0iMjU2Ii8+CjwvZz4KPC9zdmc+Cg==">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Atkinson+Hyperlegible:wght@400;700&family=Bricolage+Grotesque:opsz,wght@12..96,600;12..96,800&display=swap" rel="stylesheet">
@@ -679,13 +679,14 @@ body.dys .ref summary .routes{order:3}
 .chip-group { margin: 10px 0 4px; font-weight: 700; font-size: .85rem; display: flex; gap: 8px; align-items: baseline; }
 .chip-group .link { font-weight: 600; font-size: .8rem; }
 #stkRoot .stk-role, #stkRoot .stk-ask { display: none !important; }
+.brand h1 .logo { width: 1.05em; height: 1.05em; border-radius: .28em; flex: none; display: inline-block; vertical-align: middle; box-shadow: 0 1px 3px rgba(0,0,0,.18); }
 </style>
 </head>
 <body>
 <div class="wrap">
   <header>
     <div class="brand">
-      <h1><span class="cross" aria-hidden="true">+</span>Periop Drug Bag</h1>
+      <h1><img class="logo" src="data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCA1MTIgNTEyIj4KPGRlZnM+PGxpbmVhckdyYWRpZW50IGlkPSJnIiB4MT0iMCIgeTE9IjAiIHgyPSIxIiB5Mj0iMSI+CjxzdG9wIG9mZnNldD0iMCIgc3RvcC1jb2xvcj0iI2U4Mzg0ZiIvPjxzdG9wIG9mZnNldD0iLjIiIHN0b3AtY29sb3I9IiNmMjhjMjgiLz48c3RvcCBvZmZzZXQ9Ii40IiBzdG9wLWNvbG9yPSIjZjVjNDAwIi8+PHN0b3Agb2Zmc2V0PSIuNiIgc3RvcC1jb2xvcj0iIzNmYWU0ZiIvPjxzdG9wIG9mZnNldD0iLjgiIHN0b3AtY29sb3I9IiMyZjdmZDgiLz48c3RvcCBvZmZzZXQ9IjEiIHN0b3AtY29sb3I9IiM4YTRiZDAiLz48L2xpbmVhckdyYWRpZW50PjwvZGVmcz4KPHJlY3Qgd2lkdGg9IjUxMiIgaGVpZ2h0PSI1MTIiIGZpbGw9InVybCgjZykiLz4KPGcgdHJhbnNmb3JtPSJyb3RhdGUoLTQ1IDI1NiAyNTYpIiBzdHJva2U9IiMxZDFiMjQiIHN0cm9rZS13aWR0aD0iMTYiIHN0cm9rZS1saW5lam9pbj0icm91bmQiIHN0cm9rZS1saW5lY2FwPSJyb3VuZCI+CjxyZWN0IHg9IjcwIiB5PSIyMzYiIHdpZHRoPSI3MCIgaGVpZ2h0PSI0MCIgcng9IjEwIiBmaWxsPSIjZmZmIi8+CjxyZWN0IHg9IjE0MCIgeT0iMjUyIiB3aWR0aD0iNDAiIGhlaWdodD0iOCIgZmlsbD0iI2ZmZiIvPgo8cmVjdCB4PSIxODAiIHk9IjE5NiIgd2lkdGg9IjIwMCIgaGVpZ2h0PSIxMjAiIHJ4PSIyMiIgZmlsbD0iI2ZmZiIvPgo8cmVjdCB4PSIyMTAiIHk9IjE5NiIgd2lkdGg9IjkwIiBoZWlnaHQ9IjEyMCIgZmlsbD0iI2ZmZDQwMCIvPgo8cmVjdCB4PSIzODAiIHk9IjIzNiIgd2lkdGg9IjM0IiBoZWlnaHQ9IjQwIiByeD0iNiIgZmlsbD0iI2ZmZiIvPgo8bGluZSB4MT0iNDE0IiB5MT0iMjU2IiB4Mj0iNDcyIiB5Mj0iMjU2Ii8+CjwvZz4KPC9zdmc+Cg==" alt="" aria-hidden="true">Periop Drug Bag</h1>
       <p>Anaesthetic and theatre medicines from the NZ data sheets</p>
       <button class="level-badge" id="levelBtn" aria-haspopup="dialog" title="Choose drug groups" aria-label="Choose drug groups">All groups</button>
     </div>
