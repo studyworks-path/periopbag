@@ -14,7 +14,9 @@
    move there from Face so they can be worn with face paint) with stubble, beards, goatee, chops and more.
    Christmas: a giant candy cane, reindeer antlers, elf hat, Rudolph nose, tinsel scarf and a present; fairy lights
    (glow slot, any ride), a wreath on the ambulance grille and a Jingle Bells horn; a Christmas tree for the lounge,
-   a garage door with a wreath, a pōhutukawa beach to park at, a reindeer buddy and two festive titles. */
+   a garage door with a wreath, a pōhutukawa beach to park at, a reindeer buddy and two festive titles.
+   Romania: the Romanian flag, a căciulă, a mărțișor, a tricolour scarf, a covrig, a nai, a brown bear,
+   a lynx, a Carpathian shepherd dog, a white stork and a pelican, three places to park and a “Noroc!” title. */
 (function () {
 "use strict";
 const ST_HEAD = "data:image/webp;base64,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";
@@ -317,14 +319,13 @@ const ST_FLAGS = {
   china: () => '<rect width="60" height="36" fill="#ee1c25"/>' + stStar(10, 9, 5.4, "#ffff00") + stStar(20, 3.6, 1.8, "#ffff00", 5, 0.42, -60) + stStar(24, 7.2, 1.8, "#ffff00", 5, 0.42, -75) + stStar(24, 12.6, 1.8, "#ffff00", 5, 0.42, -100) + stStar(20, 16.2, 1.8, "#ffff00", 5, 0.42, -120),
   philippines: () => '<rect width="60" height="18" fill="#0038a8"/><rect y="18" width="60" height="18" fill="#ce1126"/><path d="M0 0 L31 18 L0 36 Z" fill="#fff"/><circle cx="10.5" cy="18" r="3.4" fill="#fcd116"/><g stroke="#fcd116" stroke-width="1.1">' + [0, 45, 90, 135, 180, 225, 270, 315].map(a => { const r = a * Math.PI / 180; return '<path d="M' + (10.5 + 4.2 * Math.cos(r)).toFixed(1) + ' ' + (18 + 4.2 * Math.sin(r)).toFixed(1) + ' L' + (10.5 + 6.6 * Math.cos(r)).toFixed(1) + ' ' + (18 + 6.6 * Math.sin(r)).toFixed(1) + '"/>'; }).join("") + '</g>' + stStar(3.2, 4, 1.6, "#fcd116") + stStar(3.2, 32, 1.6, "#fcd116") + stStar(25.5, 18, 1.6, "#fcd116"),
   southafrica: () => '<rect width="60" height="18" fill="#e03c31"/><rect y="18" width="60" height="18" fill="#001489"/><path d="M0 0 L22 18 L0 36 M22 18 H60" stroke="#fff" stroke-width="12" fill="none"/><path d="M0 0 L22 18 L0 36 M22 18 H60" stroke="#007749" stroke-width="7.2" fill="none"/><path d="M0 5.4 L15.6 18 L0 30.6 Z" fill="#ffb81c"/><path d="M0 8.6 L11.6 18 L0 27.4 Z" fill="#000"/>',
-  romania: () => stripesV(["#002b7f", "#fcd116", "#ce1126"]),
   japan: () => '<rect width="60" height="36" fill="#fff"/><circle cx="30" cy="18" r="10.8" fill="#bc002d"/>',
   taiwan: () => '<rect width="60" height="36" fill="#fe0000"/><rect width="30" height="18" fill="#000095"/>' + stStar(15, 9, 6.4, "#fff", 12, 0.6) + '<circle cx="15" cy="9" r="3.6" fill="#000095"/><circle cx="15" cy="9" r="3" fill="#fff"/>'
 };
 const ST_FLAG_LIST = [
   ["rainbow", "Rainbow flag"], ["tinorangatiratanga", "Tino Rangatiratanga"], ["unitedtribes", "United Tribes of NZ"], ["nz", "New Zealand"], ["silverfern", "Silver fern"], ["kiwi", "Kiwi flag"],
   ["samoa", "Samoa"], ["tonga", "Tonga"], ["fiji", "Fiji"], ["cookislands", "Cook Islands"], ["niue", "Niue"], ["tokelau", "Tokelau"], ["tuvalu", "Tuvalu"], ["kiribati", "Kiribati"], ["png", "Papua New Guinea"],
-  ["palestine", "Palestine"], ["australia", "Australia"], ["canada", "Canada"], ["norway", "Norway"], ["uk", "United Kingdom"], ["ireland", "Ireland"], ["romania", "Romania"], ["scotland", "Scotland"],
+  ["palestine", "Palestine"], ["australia", "Australia"], ["canada", "Canada"], ["norway", "Norway"], ["uk", "United Kingdom"], ["ireland", "Ireland"], ["scotland", "Scotland"],
   ["usa", "United States"], ["india", "India"], ["china", "China"], ["taiwan", "Taiwan"], ["philippines", "Philippines"], ["southafrica", "South Africa"], ["japan", "Japan"]
 ];
 ST_FLAG_LIST.forEach(([k, name]) => ST_ITEMS.push({ id: "flag_" + k, slot: "flag", name: name, price: 60, flag: k }));
@@ -807,6 +808,7 @@ function stAmbMore(eq, where) {
 
 /* tuatara buddy */
 function stBuddyMore(id) {
+  const ro = stBuddyRo(id); if (ro) return ro;
   if (id === "reindeer") return reindeer();
   if (id === "petwalrus") return '<g transform="translate(118 184)"><path d="M58 34 Q70 30 72 22 Q66 26 60 26 Z" fill="#8a5a3c"/><path d="M10 38 Q4 14 24 6 Q46 -2 60 14 Q70 26 64 38 Z" fill="#a8714c"/><path d="M14 36 Q12 22 24 16" stroke="#93613f" stroke-width="2" fill="none"/><path d="M18 38 Q12 30 4 36 Q10 40 18 40 Z" fill="#8a5a3c"/><path d="M46 38 Q52 30 58 36 Q54 40 46 40 Z" fill="#8a5a3c"/><circle cx="22" cy="6" r="13" fill="#b27a53"/><circle cx="17" cy="1" r="2" fill="#1f1a17"/><circle cx="27" cy="1" r="2" fill="#1f1a17"/><circle cx="17.6" cy="0.4" r="0.7" fill="#fff"/><circle cx="27.6" cy="0.4" r="0.7" fill="#fff"/><ellipse cx="18" cy="10" rx="6" ry="5" fill="#d9a77e"/><ellipse cx="26" cy="10" rx="6" ry="5" fill="#d9a77e"/><ellipse cx="22" cy="6" rx="2.6" ry="1.8" fill="#3a2a22"/><path d="M18 13 Q17 22 19 28 Q21 22 20.5 13 Z M26 13 Q27 22 25 28 Q23 22 23.5 13 Z" fill="#fbf7ec" stroke="#d9d2c0" stroke-width=".8"/><path d="M13 9 L5 7 M13 11 L5 12 M31 9 L39 7 M31 11 L39 12" stroke="#5a3f2e" stroke-width="1" stroke-linecap="round"/></g>';
   if (id !== "tuatara") return "";
@@ -815,6 +817,7 @@ function stBuddyMore(id) {
 
 /* ---------- more places to park ---------- */
 function stBgMore(id) {
+  const ro = stBgRo(id); if (ro) return ro;
   if (id === "pohutukawabeach") return pohutukawaBeach();
   const ground = (c, line) => '<rect y="222" width="400" height="18" fill="' + c + '"/><path d="M0 223 H400" stroke="' + (line || "rgba(0,0,0,.18)") + '" stroke-width="2"/>';
   if (id === "harbour") {
@@ -1114,70 +1117,84 @@ ST_ITEMS.push(
   { id: "title_meri", slot: "title", name: "Meri Kirihimete", price: 150, col: "#1f7a4d" }
 );
 
-/* ---------- Romania ---------- */
-const RO_RED = "#c8102e";
-function caciula() {
-  // tall lambswool hat
-  let s = '<path d="M38 56 Q34 -40 100 -46 Q166 -40 162 56 Q100 46 38 56 Z" fill="#2b2a2e"/>';
-  [[56, 40], [76, 36], [100, 34], [124, 36], [144, 40], [52, 14], [72, 8], [94, 6], [116, 6], [138, 10], [150, 22], [58, -12], [80, -18], [104, -20], [126, -16], [144, -8], [74, -36], [100, -40], [124, -36]].forEach(([x, y], i) => {
-    s += '<path d="M' + (x - 5) + ' ' + y + ' q2 -6 6 -3 q4 3 -1 6" stroke="#4a484f" stroke-width="2.6" fill="none" stroke-linecap="round"/>';
-  });
-  return s + '<path d="M38 56 Q100 46 162 56" stroke="#1a191c" stroke-width="5" fill="none"/>';
-}
-function martisor() {
-  // red and white twisted cord, tied in a bow and pinned on the chest, with a little clover charm
-  let s = '<g transform="translate(70 238)">';
-  let a = "", b = "";
-  for (let i = 0; i < 6; i++) { const y = 4 + i * 5; a += '<path d="M' + (i % 2 ? -3 : 3) + ' ' + y + ' L' + (i % 2 ? 3 : -3) + ' ' + (y + 5) + '"/>'; b += '<path d="M' + (i % 2 ? 3 : -3) + ' ' + y + ' L' + (i % 2 ? -3 : 3) + ' ' + (y + 5) + '"/>'; }
-  s += '<g stroke-width="2.6" stroke-linecap="round"><g stroke="#fff">' + a + '</g><g stroke="' + RO_RED + '">' + b + '</g></g>';
-  s += '<path d="M0 3 Q-14 -10 -14 0 Q-14 8 0 3 Q14 -10 14 0 Q14 8 0 3" fill="none" stroke="' + RO_RED + '" stroke-width="2.6"/><path d="M0 3 Q-12 -6 -11 0 M0 3 Q12 -6 11 0" fill="none" stroke="#fff" stroke-width="1.4"/>';
-  s += '<circle r="3" cy="3" fill="' + RO_RED + '"/>';
-  // clover charm on the end of the cord
-  s += '<g transform="translate(0 39)"><circle cx="-3.4" cy="-3.4" r="3.6" fill="#3a9b4b"/><circle cx="3.4" cy="-3.4" r="3.6" fill="#3a9b4b"/><circle cx="-3.4" cy="3.4" r="3.6" fill="#3a9b4b"/><circle cx="3.4" cy="3.4" r="3.6" fill="#3a9b4b"/><circle r="1.6" fill="#ffd23f"/></g>';
-  return s + '</g>';
-}
+/* ================= Romania (December 2026): the same 15 items in every app ================= */
+const RO = { blue: "#002b7f", yellow: "#fcd116", red: "#ce1126" };
+ST_FLAGS.romania = () => stripesV([RO.blue, RO.yellow, RO.red]);
 ST_ITEMS.push(
-  { id: "caciula", slot: "hat", name: "Căciulă (lambswool hat)", price: 140, svg: caciula },
-  { id: "martisor", slot: "neck", name: "Mărțișor", price: 60, svg: martisor },
-  { id: "robunting", slot: "twall", role: "periop", name: "Romanian tricolour bunting", price: 100 },
+  { id: "flag_romania", slot: "flag", name: "Romania", price: 60, flag: "romania" },
+  { id: "caciula", slot: "hat", name: "Căciulă (sheepskin hat)", price: 140, svg: () => {
+      let s = '<path d="M34 54 Q30 6 40 -30 Q100 -44 160 -30 Q170 6 166 54 Q100 44 34 54 Z" fill="#2a2420"/>';
+      for (let i = 0; i < 60; i++) { const x = 42 + (i * 23) % 118, y = -28 + (i * 37) % 78; s += '<circle cx="' + x + '" cy="' + y + '" r="4.2" fill="none" stroke="#5a4f47" stroke-width="2.2"/>'; }
+      return s + '<path d="M36 52 Q100 42 164 52" stroke="#1a1512" stroke-width="5" fill="none"/>';
+    } },
+  { id: "martisor", slot: "neck", name: "Mărțișor", price: 80, svg: '<g transform="translate(128 232)"><path d="M0 0 L-4 14 M0 0 L4 14" stroke="#fff" stroke-width="2.4" stroke-linecap="round"/><path d="M0 0 L-4 14 M0 0 L4 14" stroke="#d7263d" stroke-width="2.4" stroke-dasharray="2.5 2.5"/><path d="M0 0 q-10 -10 -12 0 q2 8 12 0 q10 -10 12 0 q-2 8 -12 0" stroke="#fff" stroke-width="2.4" fill="none"/><path d="M0 0 q-10 -10 -12 0 q2 8 12 0 q10 -10 12 0 q-2 8 -12 0" stroke="#d7263d" stroke-width="2.4" fill="none" stroke-dasharray="2.5 2.5"/><path transform="translate(0 21) scale(.45)" d="M0 14 C-22 0 -26 -14 -14 -20 C-7 -23 -2 -19 0 -14 C2 -19 7 -23 14 -20 C26 -14 22 0 0 14 Z" fill="#d7263d" stroke="#8f1d16" stroke-width="2"/></g>' },
+  { id: "roscarf", slot: "neck", name: "Tricolour scarf", price: 80, svg: '<path d="M74 200 Q80 244 100 252 Q120 244 126 200" stroke="' + RO.blue + '" stroke-width="16" fill="none" stroke-linecap="round"/><path d="M74 200 Q80 244 100 252 Q120 244 126 200" stroke="' + RO.yellow + '" stroke-width="5" fill="none"/>' +
+      '<g transform="rotate(-8 118 240)"><rect x="108" y="236" width="24" height="54" fill="' + RO.yellow + '"/><rect x="108" y="236" width="8" height="54" fill="' + RO.blue + '"/><rect x="124" y="236" width="8" height="54" fill="' + RO.red + '"/><path d="M110 290 v7 M115 290 v7 M120 290 v7 M125 290 v7 M130 290 v7" stroke="' + RO.red + '" stroke-width="2"/></g>' },
+  { id: "covrig", slot: "hand", name: "Covrig (pretzel ring)", price: 60, svg: '<circle cx="168" cy="286" r="20" fill="none" stroke="#b8732e" stroke-width="12"/><circle cx="168" cy="286" r="20" fill="none" stroke="#d99a4e" stroke-width="7"/><g fill="#fff6d8"><circle cx="152" cy="276" r="1.6"/><circle cx="160" cy="268" r="1.6"/><circle cx="172" cy="266" r="1.6"/><circle cx="183" cy="272" r="1.6"/><circle cx="188" cy="284" r="1.6"/><circle cx="184" cy="298" r="1.6"/><circle cx="150" cy="292" r="1.6"/><circle cx="156" cy="302" r="1.6"/></g><path d="M156 274 l10 6 M170 268 l6 10 M182 280 l-10 6" stroke="#8a5320" stroke-width="2" stroke-linecap="round"/>' },
+  { id: "nai", slot: "music", name: "Nai (pan flute)", price: 160, svg: () => {
+      let s = '<g transform="translate(64 226) rotate(-14)">';
+      for (let i = 0; i < 12; i++) { const h = 56 - i * 3.6, x = i * 6.2; s += '<rect x="' + x.toFixed(1) + '" y="0" width="5.6" height="' + h.toFixed(1) + '" rx="2.2" fill="' + (i % 2 ? "#d9a35a" : "#e6b874") + '" stroke="#a8743a" stroke-width="1"/>'; }
+      return s + '<path d="M-2 12 Q36 8 76 12" stroke="#5a3518" stroke-width="3.4" fill="none"/></g>';
+    } },
   { id: "robear", slot: "buddy", name: "Carpathian brown bear", price: 300 },
-  { id: "rolynx", slot: "buddy", name: "Carpathian lynx", price: 300 },
-  { id: "rodog", slot: "buddy", name: "Carpathian shepherd dog", price: 300 },
-  { id: "ropelican", slot: "buddy", name: "Danube Delta pelican", price: 250 }
+  { id: "lynx", slot: "buddy", name: "Carpathian lynx", price: 300 },
+  { id: "carpathiandog", slot: "buddy", name: "Carpathian shepherd dog", price: 300 },
+  { id: "stork", slot: "buddy", name: "White stork", price: 250 },
+  { id: "ropelican", slot: "buddy", name: "Danube pelican", price: 300 },
+  { id: "carpathians", slot: "bg", role: "para", name: "Carpathian castle", price: 250 },
+  { id: "transfagarasan", slot: "bg", role: "para", name: "Transfăgărășan road", price: 300 },
+  { id: "danubedelta", slot: "bg", role: "para", name: "Danube Delta", price: 250 },
+  { id: "title_noroc", slot: "title", name: "Noroc!", price: 150, col: "#002b7f" }
 );
-function stBuddyRomania(id) {
-  if (id === "robear") return '<g transform="translate(118 176)">' +
-    '<rect x="14" y="28" width="10" height="20" rx="4" fill="#4e3018"/><rect x="50" y="28" width="10" height="20" rx="4" fill="#4e3018"/>' +
-    '<ellipse cx="66" cy="20" rx="4" ry="3.5" fill="#5a3820"/><ellipse cx="38" cy="26" rx="30" ry="18" fill="#6b4423"/><ellipse cx="26" cy="12" rx="15" ry="9" fill="#6b4423"/>' +
-    '<rect x="22" y="30" width="10" height="18" rx="4" fill="#6b4423"/><rect x="42" y="30" width="10" height="18" rx="4" fill="#6b4423"/>' +
-    '<circle cx="-2" cy="6" r="4.8" fill="#6b4423"/><circle cx="12" cy="4" r="4.8" fill="#6b4423"/><circle cx="-2" cy="6" r="2.2" fill="#a0673a"/><circle cx="12" cy="4" r="2.2" fill="#a0673a"/>' +
-    '<circle cx="4" cy="16" r="13" fill="#6b4423"/><ellipse cx="-5" cy="22" rx="8" ry="5.5" fill="#c49a6c"/><ellipse cx="-11" cy="20" rx="3" ry="2.2" fill="#1a1a1a"/>' +
-    '<circle cx="0" cy="12" r="1.9" fill="#111"/><circle cx="9" cy="12" r="1.9" fill="#111"/><path d="M-9 25 q3 2 6 0" stroke="#3a2416" stroke-width="1.4" fill="none"/></g>';
-  if (id === "rolynx") return '<g transform="translate(124 182)">' +
-    '<path d="M44 20 Q52 16 52 8" stroke="#c9a26b" stroke-width="6" stroke-linecap="round" fill="none"/><path d="M52 10 Q53 7 52 5" stroke="#222" stroke-width="6" stroke-linecap="round" fill="none"/>' +
-    '<ellipse cx="26" cy="26" rx="22" ry="12" fill="#c9a26b"/><rect x="8" y="28" width="7" height="14" rx="3" fill="#c9a26b"/><rect x="18" y="30" width="7" height="12" rx="3" fill="#b38c58"/><rect x="34" y="28" width="7" height="14" rx="3" fill="#c9a26b"/><rect x="42" y="30" width="7" height="12" rx="3" fill="#b38c58"/>' +
-    [[18, 20], [28, 18], [38, 21], [22, 28], [33, 27], [43, 27], [13, 25]].map(([x, y]) => '<circle cx="' + x + '" cy="' + y + '" r="1.8" fill="#7a5a32"/>').join("") +
-    '<path d="M-5 8 L-4 -5 L5 2 Z M9 2 L18 -5 L19 8 Z" fill="#c9a26b"/><path d="M-4 -4 L-4.5 -9 M18 -4 L18.5 -9" stroke="#222" stroke-width="2.4" stroke-linecap="round"/><path d="M-3 5 L-3 0 L1 3 Z M11 3 L16 0 L16 5 Z" fill="#f2d8b0"/>' +
-    '<circle cx="7" cy="12" r="11.5" fill="#c9a26b"/><path d="M-6 14 Q-8 24 -2 24 Q4 26 7 22 Q10 26 16 24 Q22 24 20 14 Q16 22 7 19 Q-2 22 -6 14 Z" fill="#f2e6cf"/>' +
-    '<circle cx="3" cy="10" r="1.8" fill="#222"/><circle cx="11" cy="10" r="1.8" fill="#222"/><path d="M5.6 14 h2.8 l-1.4 1.8 Z" fill="#c96a6a"/>' +
-    '<path d="M-1 7 l-3 -1 M15 7 l3 -1" stroke="#7a5a32" stroke-width="1.2"/></g>';
-  if (id === "rodog") return '<g transform="translate(126 178)">' +
-    '<path class="st-tail" d="M38 28 Q56 26 52 8" stroke="#a9865a" stroke-width="9" stroke-linecap="round" fill="none"/>' +
-    '<ellipse cx="22" cy="32" rx="20" ry="13" fill="#c9a67a"/><path d="M6 24 Q22 16 40 24 Q30 28 22 27 Q12 28 6 24 Z" fill="#5f4a35"/>' +
-    '<rect x="6" y="34" width="8" height="12" rx="3" fill="#c9a67a"/><rect x="28" y="34" width="8" height="12" rx="3" fill="#c9a67a"/>' +
-    '<path d="M-2 4 L-4 -10 L6 0 Z M10 0 L16 -10 L16 4 Z" fill="#5f4a35"/>' +
-    '<circle cx="5" cy="13" r="12" fill="#c9a67a"/><path d="M-2 4 Q5 -2 12 4 Q8 8 5 8 Q2 8 -2 4 Z" fill="#5f4a35"/><ellipse cx="-5" cy="18" rx="8" ry="5" fill="#3e3128"/><circle cx="-11" cy="16" r="2.6" fill="#111"/>' +
-    '<circle cx="2" cy="10" r="2" fill="#222"/><circle cx="10" cy="10" r="2" fill="#222"/><path d="M-6 22 q2 6 5 2" fill="#ff7aa0"/>' +
-    '<rect x="0" y="22" width="13" height="4" rx="2" fill="#002b7f"/><rect x="4.3" y="22" width="4.3" height="4" fill="#fcd116"/><rect x="8.6" y="22" width="4.4" height="4" rx="1" fill="#ce1126"/></g>';
-  if (id === "ropelican") return '<g transform="translate(140 166)">' +
-    '<path d="M18 40 L16 54 M28 40 L30 54 M11 55 H20 M26 55 H35" stroke="#f08a3c" stroke-width="2.6" stroke-linecap="round"/>' +
-    '<ellipse cx="26" cy="30" rx="22" ry="14" fill="#fbf1ee"/><path d="M30 20 Q48 18 54 32 Q44 36 34 34 Z" fill="#ece4e2"/><path d="M42 26 Q54 26 58 38 Q50 38 44 34 Z" fill="#3a3a42"/>' +
-    '<path d="M12 26 Q2 18 6 6" stroke="#fbf1ee" stroke-width="10" stroke-linecap="round" fill="none"/>' +
-    '<circle cx="6" cy="4" r="7" fill="#fbf1ee"/><path d="M8 -3 Q4 -8 0 -5" stroke="#f3dcd2" stroke-width="2" fill="none"/>' +
-    '<path d="M2 6 Q-14 22 -30 10 L-30 8 Q-14 12 0 4 Z" fill="#f6b23c"/><path d="M1 3 L-32 8 L-30 10 L1 6 Z" fill="#e99a2c"/>' +
-    '<circle cx="6" cy="3" r="1.7" fill="#222"/><circle cx="6" cy="3" r="2.8" fill="none" stroke="#f6c9a0" stroke-width="1"/></g>';
+function stBuddyRo(id) {
+  if (id === "robear") return '<g transform="translate(120 168)"><ellipse cx="30" cy="56" rx="28" ry="3" fill="rgba(0,0,0,.15)"/><ellipse cx="30" cy="36" rx="25" ry="19" fill="#6b4423"/><ellipse cx="30" cy="40" rx="14" ry="12" fill="#8a5a33"/><path d="M10 28 Q6 40 14 44 M50 28 Q54 40 46 44" stroke="#5f3c1f" stroke-width="9" stroke-linecap="round" fill="none"/><ellipse cx="15" cy="52" rx="9" ry="5.5" fill="#5a3a1e"/><ellipse cx="45" cy="52" rx="9" ry="5.5" fill="#5a3a1e"/><ellipse cx="15" cy="52.5" rx="4" ry="2.6" fill="#c9a27a"/><ellipse cx="45" cy="52.5" rx="4" ry="2.6" fill="#c9a27a"/><circle cx="17" cy="-4" r="6.5" fill="#6b4423"/><circle cx="43" cy="-4" r="6.5" fill="#6b4423"/><circle cx="17" cy="-4" r="3.2" fill="#a0714a"/><circle cx="43" cy="-4" r="3.2" fill="#a0714a"/><circle cx="30" cy="8" r="16" fill="#6b4423"/><ellipse cx="30" cy="14" rx="8.5" ry="6.5" fill="#b48a5e"/><ellipse cx="30" cy="11" rx="3.6" ry="2.6" fill="#1a1411"/><path d="M27 16 Q30 19 33 16" stroke="#1a1411" stroke-width="1.4" fill="none" stroke-linecap="round"/><circle cx="23.5" cy="4" r="2.1" fill="#1a1411"/><circle cx="36.5" cy="4" r="2.1" fill="#1a1411"/><circle cx="24.2" cy="3.3" r=".7" fill="#fff"/><circle cx="37.2" cy="3.3" r=".7" fill="#fff"/></g>';
+  if (id === "lynx") return '<g transform="translate(120 170)"><path d="M52 44 Q63 40 62 30" stroke="#c79a62" stroke-width="7" stroke-linecap="round" fill="none"/><path d="M61.5 32 Q62.5 29 62 27" stroke="#2a2018" stroke-width="7" stroke-linecap="round" fill="none"/><path d="M10 52 Q4 26 22 17 Q42 10 52 26 Q59 40 55 52 Z" fill="#c79a62"/><circle cx="40" cy="30" r="1.8" fill="#8a6238"/><circle cx="47" cy="38" r="1.6" fill="#8a6238"/><circle cx="36" cy="42" r="1.7" fill="#8a6238"/><circle cx="46" cy="47" r="1.5" fill="#8a6238"/><circle cx="12" cy="40" r="1.5" fill="#8a6238"/><rect x="15" y="36" width="8" height="17" rx="3.5" fill="#d8b07a"/><rect x="27" y="36" width="8" height="17" rx="3.5" fill="#d8b07a"/><path d="M13 4 L11 -11 L21 0 Z M35 4 L37 -11 L27 0 Z" fill="#c79a62"/><path d="M11 -11 L10 -18 M37 -11 L38 -18" stroke="#2a2018" stroke-width="2" stroke-linecap="round"/><circle cx="24" cy="12" r="12.5" fill="#d0a56c"/><path d="M11 13 Q7 25 16 25 Q24 30 32 25 Q41 25 37 13 Q36 22 24 22 Q12 22 11 13 Z" fill="#efe0c4"/><path d="M13 15 L7 22 M35 15 L41 22" stroke="#2a2018" stroke-width="1.4"/><ellipse cx="19" cy="10" rx="2.8" ry="2.4" fill="#c9d65a"/><ellipse cx="29" cy="10" rx="2.8" ry="2.4" fill="#c9d65a"/><ellipse cx="19" cy="10" rx="1" ry="2" fill="#1f1a17"/><ellipse cx="29" cy="10" rx="1" ry="2" fill="#1f1a17"/><path d="M22 15 H26 L24 17.5 Z" fill="#8a4a3a"/><path d="M24 17.5 V19 M24 19 Q21 21 19.5 19.5 M24 19 Q27 21 28.5 19.5" stroke="#5a3a2a" stroke-width="1" fill="none"/></g>';
+  if (id === "carpathiandog") return '<g transform="translate(126 176)"><path class="st-tail" d="M50 26 Q66 22 62 6" stroke="#8a7a66" stroke-width="7" stroke-linecap="round" fill="none"/><ellipse cx="32" cy="30" rx="22" ry="13" fill="#a8977f"/><ellipse cx="30" cy="24" rx="16" ry="6" fill="#5a4e42"/><rect x="14" y="32" width="8" height="16" rx="3" fill="#a8977f"/><rect x="40" y="32" width="8" height="16" rx="3" fill="#a8977f"/><ellipse cx="22" cy="36" rx="10" ry="8" fill="#e8ddcb"/><circle cx="10" cy="14" r="13" fill="#a8977f"/><path d="M2 6 L0 -8 L10 2 Z M14 2 L20 -8 L20 6 Z" fill="#5a4e42"/><ellipse cx="2" cy="20" rx="8" ry="6" fill="#e8ddcb"/><circle cx="-4" cy="18" r="2.6" fill="#222"/><circle cx="8" cy="11" r="2" fill="#222"/><path d="M-2 24 Q2 27 6 24" stroke="#222" stroke-width="1.4" fill="none"/></g>';
+  if (id === "stork") return '<g transform="translate(130 150)"><path d="M14 40 L12 72 M22 40 L24 72" stroke="#d8442a" stroke-width="2.6" stroke-linecap="round"/><path d="M6 72 H17 M20 72 H30" stroke="#d8442a" stroke-width="2.4" stroke-linecap="round"/><path d="M2 30 Q4 20 20 22 Q34 24 34 32 Q30 42 14 42 Q4 40 2 30 Z" fill="#ffffff" stroke="#d9dde2" stroke-width="1"/><path d="M2 30 Q-4 34 -6 40 Q4 40 14 42 Q8 36 6 30 Z" fill="#1d1d24"/><path d="M30 26 Q36 14 31 4" stroke="#ffffff" stroke-width="6" fill="none" stroke-linecap="round"/><circle cx="31" cy="3" r="5" fill="#ffffff" stroke="#d9dde2" stroke-width="1"/><path d="M35 1 L54 6 L35 6 Z" fill="#e0562e"/><circle cx="32.5" cy="1.8" r="1.1" fill="#1f1a17"/></g>';
+  if (id === "ropelican") return '<g transform="translate(112 166)"><ellipse cx="30" cy="58" rx="20" ry="2.6" fill="rgba(0,0,0,.15)"/><path d="M26 44 L24 58 M36 44 L38 58" stroke="#f0a35a" stroke-width="3" stroke-linecap="round"/><path d="M18 58 h10 M34 58 h10" stroke="#f0a35a" stroke-width="3" stroke-linecap="round"/><ellipse cx="30" cy="34" rx="22" ry="14" fill="#fbf3ee"/><path d="M8 32 Q2 36 4 42 Q12 42 18 40 Z" fill="#26262b"/><path d="M12 30 Q30 22 50 32 Q44 44 22 44 Q14 40 12 30 Z" fill="#f4e7e1" stroke="#e3d3cb" stroke-width="1"/><path d="M44 28 Q54 18 50 4" stroke="#fbf3ee" stroke-width="9" stroke-linecap="round" fill="none"/><path d="M45 -3 q-5 -1 -7 -5" stroke="#f3e2c8" stroke-width="2" fill="none" stroke-linecap="round"/><circle cx="50" cy="0" r="8" fill="#fbf3ee"/><path d="M55 3 L82 9 Q70 21 58 13 Z" fill="#f08a3c"/><path d="M55 -2 L84 6 L82 9 L55 3 Z" fill="#f2c14e"/><circle cx="83.6" cy="7.2" r="1.6" fill="#e0533a"/><circle cx="52" cy="-1" r="2.6" fill="#f6c3b0"/><circle cx="52" cy="-1" r="1.3" fill="#111"/></g>';
   return "";
 }
+function stBgRo(id) {
+  if (id === "carpathians") {
+    let s = '<rect width="400" height="240" fill="#bfe3f7"/><circle cx="196" cy="30" r="15" fill="#fff3b0"/>';
+    s += '<path d="M0 118 L46 66 L84 98 L136 44 L186 92 L236 54 L290 102 L346 48 L400 88 V240 H0 Z" fill="#8fa5b8"/>';
+    [[46, 66], [136, 44], [236, 54], [346, 48]].forEach(([x, y]) => { s += '<path d="M' + x + ' ' + y + ' l-10 12 l5 -1 l5 5 l5 -5 l5 2 Z" fill="#fff"/>'; });
+    s += '<path d="M0 150 Q70 116 150 140 Q210 126 262 100 Q302 82 344 98 Q378 110 400 112 V240 H0 Z" fill="#4f8a4a"/>';
+    const tree = (x, y, h) => '<path d="M' + x + ' ' + (y - h) + ' l' + (h * 0.34) + ' ' + h + ' h' + (-h * 0.68) + ' Z" fill="#2f5d3a"/><rect x="' + (x - 1.5) + '" y="' + y + '" width="3" height="5" fill="#4a3422"/>';
+    [[20, 150, 26], [44, 142, 30], [70, 146, 24], [112, 150, 28], [140, 148, 22], [190, 138, 26], [214, 128, 22], [372, 118, 22], [392, 120, 18]].forEach(([x, y, h]) => { s += tree(x, y, h); });
+    // the castle: white walls and terracotta roofs on the hilltop
+    s += '<path d="M266 102 L274 70 H330 L338 102 Z" fill="#9a8f7c"/>';
+    s += '<rect x="278" y="58" width="48" height="30" fill="#f1ece0"/><path d="M274 60 L302 42 L330 60 Z" fill="#c2603a"/>';
+    s += '<rect x="268" y="48" width="15" height="40" fill="#ebe4d4"/><path d="M265 49 L275.5 26 L286 49 Z" fill="#b5532e"/>';
+    s += '<rect x="318" y="40" width="17" height="48" fill="#ebe4d4"/><path d="M315 41 L326.5 16 L338 41 Z" fill="#b5532e"/>';
+    s += '<rect x="296" y="66" width="7" height="10" rx="3.5" fill="#3a3a44"/><rect x="273" y="60" width="5" height="7" rx="2.5" fill="#3a3a44"/><rect x="324" y="52" width="5" height="7" rx="2.5" fill="#3a3a44"/><rect x="286" y="68" width="5" height="7" rx="2.5" fill="#3a3a44"/><rect x="312" y="68" width="5" height="7" rx="2.5" fill="#3a3a44"/>';
+    s += '<path d="M0 196 Q200 186 400 196 V222 H0 Z" fill="#6a9b55"/>';
+    s += '<rect y="222" width="400" height="18" fill="#8a8f94"/><path d="M0 223 H400" stroke="rgba(0,0,0,.18)" stroke-width="2"/>';
+    return s;
+  }
+  const ground = (c, line) => '<rect y="222" width="400" height="18" fill="' + c + '"/><path d="M0 223 H400" stroke="' + (line || "rgba(0,0,0,.18)") + '" stroke-width="2"/>';
+  if (id === "transfagarasan") {
+    let s = '<rect width="400" height="240" fill="url(#stBeachSky)"/><ellipse cx="320" cy="26" rx="40" ry="10" fill="#fff" opacity=".85"/>';
+    s += '<path d="M-10 140 L50 70 L90 100 L140 40 L190 92 L240 52 L300 104 L350 60 L410 110 V160 H-10 Z" fill="#7f8f9f"/><path d="M140 40 L154 58 L144 56 L134 64 L128 54 Z M240 52 L254 70 L244 68 L234 76 L228 66 Z M350 60 L362 76 L352 74 L344 82 Z M50 70 L62 84 L52 82 L42 90 Z" fill="#fff"/>';
+    s += '<path d="M-10 150 Q100 120 200 140 T410 130 V222 H-10 Z" fill="#5f8f4a"/>';
+    // the famous switchbacks climbing the valley
+    s += '<path d="M120 222 Q70 206 130 196 Q200 186 140 176 Q80 168 150 158 Q214 150 160 142 Q118 136 170 128" stroke="#5b6068" stroke-width="9" fill="none" stroke-linecap="round" stroke-linejoin="round"/><path d="M120 222 Q70 206 130 196 Q200 186 140 176 Q80 168 150 158 Q214 150 160 142 Q118 136 170 128" stroke="#fff" stroke-width="1.2" stroke-dasharray="5 5" fill="none"/>';
+    [[30, 170], [56, 186], [210, 170], [236, 160], [20, 200], [96, 150]].forEach(([x, y]) => { s += '<path d="M' + x + ' ' + (y - 16) + ' L' + (x - 7) + ' ' + y + ' H' + (x + 7) + ' Z" fill="#2f5d3a"/>'; });
+    return s + ground("#8a8f96");
+  }
+  if (id === "danubedelta") {
+    let s = '<rect width="400" height="240" fill="url(#stBeachSky)"/><rect y="132" width="400" height="90" fill="#5b9fc0"/>';
+    [[40, 156], [140, 170], [80, 196], [180, 206]].forEach(([x, y]) => { s += '<path d="M' + x + ' ' + y + ' q8 -4 16 0 t16 0" stroke="#cfe8f5" stroke-width="2" fill="none"/>'; });
+    s += '<path d="M0 132 Q40 120 80 132 Q120 122 160 132 Q220 118 280 132 Q340 122 400 132 V140 H0 Z" fill="#6f8f3a"/>';
+    for (let i = 0; i < 46; i++) { const x = (i * 37) % 400, h = 16 + (i * 13) % 22; s += '<path d="M' + x + ' 136 Q' + (x + 2) + ' ' + (136 - h / 2) + ' ' + (x + (i % 2 ? 3 : -2)) + ' ' + (136 - h) + '" stroke="#8aa04a" stroke-width="2" fill="none"/>' + (i % 3 ? "" : '<ellipse cx="' + (x + (i % 2 ? 3 : -2)) + '" cy="' + (136 - h) + '" rx="2" ry="5" fill="#6b4a2a"/>'); }
+    [[60, 40], [90, 30], [120, 44]].forEach(([x, y]) => { s += '<path d="M' + (x - 10) + ' ' + y + ' Q' + (x - 4) + ' ' + (y - 6) + ' ' + x + ' ' + y + ' Q' + (x + 4) + ' ' + (y - 6) + ' ' + (x + 10) + ' ' + y + '" stroke="#fbf4f0" stroke-width="3" fill="none" stroke-linecap="round"/>'; });
+    s += '<g transform="translate(150 150)"><ellipse cx="0" cy="10" rx="14" ry="7" fill="#fbf4f0"/><path d="M8 6 Q12 -6 10 -12" stroke="#fbf4f0" stroke-width="5" fill="none" stroke-linecap="round"/><circle cx="10" cy="-13" r="4.4" fill="#fbf4f0"/><path d="M13 -13 L30 -9 L13 -10 Z" fill="#f39a1e"/></g>';
+    return s + ground("#b8a878");
+  }
+  return null;
+}
+// ids the Romanian items had in earlier versions of some apps, and the shared id they now use
+const RO_OLD_IDS = { bear: "robear", bearcub: "robear", rolynx: "lynx", bird_pelican: "ropelican", rotitle: "title_noroc" };
 
 // prices: everything is half its original price (rounded to the nearest 5)
 ST_ITEMS.forEach(it => { if (it.price) it.price = Math.max(5, Math.round(it.price / 10) * 5); });
@@ -1380,10 +1397,9 @@ function stTheatre(eq) {
     s += '<path d="M150 22 Q210 42 270 22 Q330 42 400 22" stroke="#555" stroke-width="1.2" fill="none"/>';
     for (let i = 0; i < 16; i++) { const x = 156 + i * 15, y = 22 + Math.abs(Math.sin((x - 150) / 120 * Math.PI)) * 16; s += '<circle class="st-lb ' + (i % 2 ? "a" : "b") + '" cx="' + x + '" cy="' + (y + 3) + '" r="3" fill="' + RAINBOW6[i % 6] + '"/>'; }
   }
-  if (eq.twall === "bunting" || eq.twall === "robunting") {
-    const bc = eq.twall === "robunting" ? ["#002b7f", "#fcd116", "#ce1126"] : RAINBOW6;
+  if (eq.twall === "bunting") {
     s += '<path d="M150 16 Q275 40 400 16" stroke="#666" stroke-width="1.2" fill="none"/>';
-    for (let i = 0; i < 11; i++) { const x = 156 + i * 22, y = 16 + Math.sin((x - 150) / 250 * Math.PI) * 12; s += '<path d="M' + (x - 8) + ' ' + (y + 1) + ' L' + (x + 8) + ' ' + (y + 1) + ' L' + x + ' ' + (y + 17) + ' Z" fill="' + bc[i % bc.length] + '"/>'; }
+    for (let i = 0; i < 11; i++) { const x = 156 + i * 22, y = 16 + Math.sin((x - 150) / 250 * Math.PI) * 12; s += '<path d="M' + (x - 8) + ' ' + (y + 1) + ' L' + (x + 8) + ' ' + (y + 1) + ' L' + x + ' ' + (y + 17) + ' Z" fill="' + RAINBOW6[i % 6] + '"/>'; }
   }
   s += stFlagOnWall(eq);
   // monitor on a stand
@@ -1480,7 +1496,7 @@ function stBg(id, eq) {
 }
 
 function stBuddy(id) {
-  const more = stBuddyMore(id) || stBuddyRomania(id); if (more) return more;
+  const more = stBuddyMore(id); if (more) return more;
   if (id === "dog") return '<g transform="translate(128 182)"><path class="st-tail" d="M30 26 Q46 18 44 4" stroke="#b8783e" stroke-width="6" stroke-linecap="round" fill="none"/><ellipse cx="20" cy="30" rx="18" ry="12" fill="#c98a4b"/><rect x="6" y="30" width="7" height="12" rx="3" fill="#c98a4b"/><rect x="26" y="30" width="7" height="12" rx="3" fill="#c98a4b"/><circle cx="4" cy="14" r="12" fill="#c98a4b"/><ellipse cx="-4" cy="18" rx="7" ry="5" fill="#f2d3b0"/><circle cx="-10" cy="16" r="2.6" fill="#222"/><circle cx="2" cy="10" r="2" fill="#222"/><path d="M10 4 Q18 4 14 18 Q8 12 10 4 Z" fill="#8a552c"/><path d="M-6 22 q2 6 5 2" fill="#ff7aa0"/><rect x="0" y="22" width="12" height="4" rx="2" fill="#e03a2f"/></g>';
   if (id === "kiwi") return '<g transform="translate(130 192)"><path d="M14 24 L12 30 M8 30 H16 M24 24 L26 30 M22 30 H30" stroke="#c98a4b" stroke-width="2.4" stroke-linecap="round"/><ellipse cx="20" cy="14" rx="20" ry="13" fill="#7a5532"/><path d="M6 10 q4 4 8 0 M14 16 q4 4 8 0 M24 8 q4 4 8 0" stroke="#5e3f22" stroke-width="2" fill="none"/><circle cx="2" cy="8" r="8" fill="#7a5532"/><circle cx="0" cy="6" r="1.8" fill="#111"/><path d="M-4 9 Q-22 18 -30 22" stroke="#e8d3a8" stroke-width="3" stroke-linecap="round" fill="none"/></g>';
   if (id === "cat") return '<g transform="translate(130 186)"><path class="st-tail" d="M34 34 Q50 30 46 14" stroke="#e08a2e" stroke-width="5" stroke-linecap="round" fill="none"/><ellipse cx="22" cy="28" rx="16" ry="12" fill="#f39a3a"/><circle cx="8" cy="14" r="11" fill="#f39a3a"/><path d="M0 8 L0 -4 L8 4 Z M16 8 L18 -4 L10 4 Z" fill="#f39a3a"/><circle cx="4" cy="13" r="1.8" fill="#222"/><circle cx="12" cy="13" r="1.8" fill="#222"/><path d="M6 18 q2 2 4 0" stroke="#222" stroke-width="1.2" fill="none"/><path d="M18 22 Q22 26 30 22 M16 30 Q22 34 32 30" stroke="#d97a1e" stroke-width="2" fill="none"/></g>';
@@ -1601,6 +1617,20 @@ function loadWallet() {
   }
   // the korowai has left the shop: give back what it cost
   if (wallet.own.indexOf("korowai") >= 0) { wallet.own = wallet.own.filter(id => id !== "korowai"); wallet.c += 250; wallet.refund = 250; }
+  // the ie blouse has left the shop too: give back what it cost and take it off
+  if (wallet.own.indexOf("ie") >= 0) {
+    wallet.own = wallet.own.filter(id => id !== "ie"); wallet.c += 150; wallet.refundIe = 150;
+    [wallet.eq].concat(wallet.eqs ? Object.keys(wallet.eqs).map(k => wallet.eqs[k]) : []).forEach(e => { if (e && e.top === "ie") e.top = null; });
+  }
+  // Romanian items bought under an older id keep working under the shared id
+  if (wallet.own.some(id => RO_OLD_IDS[id])) {
+    wallet.own = wallet.own.map(id => RO_OLD_IDS[id] || id).filter((id, i, a) => a.indexOf(id) === i);
+    [wallet.eq].concat(wallet.eqs ? Object.keys(wallet.eqs).map(k => wallet.eqs[k]) : []).forEach(e => {
+      if (!e) return;
+      Object.keys(e).forEach(k => { const to = RO_OLD_IDS[e[k]]; if (!to) return;
+        if (k === "bird") { delete e.bird; if (!e.buddy) e.buddy = to; } else e[k] = to; });
+    });
+  }
   if (cfg.roles) {
     if (!wallet.eqs || typeof wallet.eqs !== "object") wallet.eqs = {};
     if (!wallet.eqs.para && wallet.eq && Object.keys(wallet.eq).length) wallet.eqs.para = wallet.eq;
@@ -1948,6 +1978,7 @@ function init(options) {
     if (n) setTimeout(() => toast("Welcome to your station. You've got " + fmt(n) + " credits for the work you've already done."), 1200);
   }
   if (wallet.refund) { const r = wallet.refund; delete wallet.refund; save(); setTimeout(() => toast("The korowai has left the shop, so you've got your " + fmt(r) + " credits back."), 1400); }
+  if (wallet.refundIe) { const r = wallet.refundIe; delete wallet.refundIe; save(); setTimeout(() => toast("The ie blouse has left the shop, so you've got your " + fmt(r) + " credits back."), wallet.refund ? 4200 : 1400); }
   paintCredits();
   return api;
 }
