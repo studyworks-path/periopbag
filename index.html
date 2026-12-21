@@ -531,6 +531,18 @@ ul.check.flipped li.info{color:var(--ink)}
 .vid:hover{color:var(--rb-red)}
 .vid-sec{display:inline-flex;align-items:center;gap:6px;margin:.35rem 0 .2rem;padding:.35rem .7rem;border:1.5px solid currentColor;border-radius:999px;text-decoration:none;font-size:.9rem}
 .vid-sec svg{margin:0}
+/* explainer videos: a Watch button and a pop-up YouTube player */
+.vid-btn{display:inline-flex;align-items:center;gap:6px;margin:.4rem 0 .2rem;padding:.4rem .85rem;border:1.5px solid var(--accent);border-radius:999px;color:var(--accent);background:transparent;font-weight:700;font-size:.92rem;line-height:1.2;text-decoration:none;cursor:pointer}
+.vid-btn svg{width:16px;height:16px;fill:currentColor;flex:none}
+.vid-btn:hover{background:var(--accent-soft)}
+.vid-row{display:flex;justify-content:center}
+.vid-modal{z-index:95}
+.vid-card{display:grid;gap:10px;width:min(720px,100%,calc((100vh - 150px) * 1.7778));padding:14px;border-radius:18px;background:var(--paper);border:2px solid var(--gold);box-shadow:0 20px 50px rgba(0,0,0,.35)}
+.vid-head{display:flex;justify-content:space-between;align-items:center;gap:12px}
+.vid-head h2{margin:0;font:800 1.15rem var(--disp);text-align:left}
+.vid-frame{position:relative;width:100%;aspect-ratio:16/9;border-radius:12px;overflow:hidden;background:#000}
+.vid-frame iframe{position:absolute;inset:0;width:100%;height:100%;border:0}
+.vid-yt{justify-self:start;font-weight:700;color:var(--accent)}
 
 /* on-screen keyboard */
 .app-kb{position:fixed;left:0;right:0;bottom:0;z-index:60;background:#dcd8e6;border-top:1px solid var(--line);padding:6px 4px calc(6px + env(safe-area-inset-bottom));display:flex;flex-direction:column;gap:6px;box-shadow:0 -6px 18px rgba(0,0,0,.08);touch-action:manipulation;user-select:none;-webkit-user-select:none}
@@ -726,6 +738,10 @@ body.dys .ref summary .routes{order:3}
 <div class="levelup" id="levelSheet" hidden><div class="lu-card sheet-card set-card level-card" role="dialog" aria-modal="true" aria-labelledby="levelTitle">
   <div class="sheet-head"><h2 id="levelTitle">Drug groups</h2><button class="link" id="levelClose">Close</button></div>
   <div id="levelBody"></div></div></div>
+<div class="levelup vid-modal" id="vidModal" hidden><div class="vid-card" role="dialog" aria-modal="true" aria-labelledby="vidTitle">
+  <div class="vid-head"><h2 id="vidTitle">Video</h2><button class="link" id="vidClose">Close</button></div>
+  <div class="vid-frame" id="vidFrame"></div>
+  <a class="vid-yt" id="vidYT" href="https://www.youtube.com/" target="_blank" rel="noopener">Open in YouTube</a></div></div>
 <div class="levelup" id="helpSheet" hidden><div class="lu-card sheet-card set-card help-card" role="dialog" aria-modal="true" aria-labelledby="helpTitle">
   <div class="sheet-head"><h2 id="helpTitle">How Periop Drug Bag works</h2><button class="link" id="helpClose">Close</button></div>
   <div id="helpBody"></div></div></div>
@@ -2601,7 +2617,7 @@ const HS_EXTRA = [
   { t: "Data sheet", d: "The official NZ product information, on the Medsafe website." }
 ];
 
-/* no videos yet for the periop drugs */
+/* phrase and section videos (none yet). Drug and general explainer videos are added by patch_videos.py */
 const VIDEO_LINKS = [];
 const SECTION_VIDEOS = [];
 const SCOPE = "periop";
@@ -2825,12 +2841,51 @@ const escV = s => vlink(esc(s));
 // a video for a whole section of one drug (e.g. ipratropium mechanism): shown under that section's answer
 const SEC_ALIAS = { ind: "indications", caut: "cautions" };
 function secVideo(drugId, sec) {
-  if (sec === "cls") return `<div class="sw-row">${labelSwatch(byId(drugId), false)}</div>`;
-  if (typeof SECTION_VIDEOS === "undefined") return "";
+  const dv = drugVidBtn(byId(drugId)); const dvRow = dv ? `<div class="vid-row">${dv}</div>` : "";
+  if (sec === "cls") return `<div class="sw-row">${labelSwatch(byId(drugId), false)}</div>` + dvRow;
+  if (typeof SECTION_VIDEOS === "undefined") return dvRow;
   const s = SEC_ALIAS[sec] || sec;
   const v = SECTION_VIDEOS.find(x => x.drug === drugId && x.section === s);
-  return v ? `<a class="vid vid-sec" href="${esc(v.url)}" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8 5v14l11-7z"/></svg>${esc(v.title || "Watch the video")}</a>` : "";
+  return v ? `<a class="vid vid-sec" href="${esc(v.url)}" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8 5v14l11-7z"/></svg>${esc(v.title || "Watch the video")}</a>` + dvRow : dvRow;
 }
+/* explainer videos: open in a pop-up YouTube player. No autoplay, so the view counts on YouTube. */
+const GENERAL_VIDEO = { id: "y8IoIEAbvvQ", title: "5 rights and 4 checks" };
+// drug videos, only for drugs in the periop bag
+const DRUG_VIDEOS = { adrenaline: "FM49rDTwD_8", ondansetron: "QFoo2g-jWHo" };
+const PLAY_SVG = '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8 5v14l11-7z"/></svg>';
+function vidBtn(id, title, label) {
+  return `<a class="vid-btn" href="https://www.youtube.com/watch?v=${esc(id)}" data-yt="${esc(id)}" data-ytt="${esc(title)}" target="_blank" rel="noopener">${PLAY_SVG}${esc(label || "Watch: " + title)}</a>`;
+}
+function drugVidBtn(d) { const id = d && DRUG_VIDEOS[d.id]; return id ? vidBtn(id, d.name, "Watch the " + d.name + " video") : ""; }
+let vidOpener = null;
+function openVideo(id, title) {
+  const m = $("#vidModal"); if (!m || !id) return;
+  vidOpener = document.activeElement;
+  $("#vidTitle").textContent = title || "Video";
+  $("#vidFrame").innerHTML = `<iframe src="https://www.youtube.com/embed/${encodeURIComponent(id)}?playsinline=1&rel=0" title="${esc(title || "Video")}" allow="accelerometer; clipboard-write; encrypted-media; gyroscope; picture-in-picture" referrerpolicy="strict-origin-when-cross-origin" allowfullscreen></iframe>`;
+  $("#vidYT").href = "https://www.youtube.com/watch?v=" + encodeURIComponent(id);
+  m.hidden = false;
+  music.video = true; syncMusic();
+  try { $("#vidClose").focus(); } catch (e) { }
+}
+function closeVideo() {
+  const m = $("#vidModal"); if (!m || m.hidden) return;
+  m.hidden = true;
+  $("#vidFrame").innerHTML = "";   // removing the player stops it
+  music.video = false; syncMusic();
+  try { if (vidOpener && vidOpener.focus) vidOpener.focus(); } catch (e) { }
+}
+// any Watch button opens the pop-up; Close, a tap outside or Escape shuts it
+document.addEventListener("click", e => {
+  const t = e.target;
+  const a = t && t.closest && t.closest("a[data-yt]");
+  if (a) { e.preventDefault(); e.stopPropagation(); openVideo(a.dataset.yt, a.dataset.ytt); return; }
+  if (t && (t.id === "vidClose" || t.id === "vidModal")) { e.preventDefault(); e.stopPropagation(); closeVideo(); }
+}, true);
+window.addEventListener("keydown", e => {
+  const m = document.getElementById("vidModal");
+  if (e.key === "Escape" && m && !m.hidden) { e.preventDefault(); e.stopImmediatePropagation(); closeVideo(); }
+}, true);
 function ul(arr) { return `<ul>${arr.map(x => `<li>${escV(typeof x === "string" ? x : x.t)}</li>`).join("")}</ul>`; }
 // a drug only gets a practice card for sections the CPG actually fills (e.g. glucose 10% has no onset or mechanism)
 function hasSection(d, s) {
@@ -2900,6 +2955,7 @@ function monographHTML(d, compact) {
   const L = LABELS[d.label];
   const rows = [
     d.noMonograph ? ["Note", esc(d.noMonograph)] : null,
+    !compact && DRUG_VIDEOS[d.id] ? ["Video", drugVidBtn(d)] : null,
     ["Class", esc(d.cls)],
     [L.agent ? "Agent colour" : "Syringe label", labelSwatch(d)],
     ["Route", d.routes.map(r => routeAbbr(r.t)).join(", ")],
@@ -3287,6 +3343,7 @@ function initReview() {
         : `<h2 class="review-main">All caught up</h2><p class="small">${upcoming ? `Next reviews ${diffDays(upcoming, t) === 1 ? "tomorrow" : "in " + diffDays(upcoming, t) + " days"}.` : "Nothing scheduled."} Try a game or a theatre case.</p>
           ${counts.new ? `<button class="btn big-btn" id="rv-more">Learn the next drug</button>` : ""}`}
         <button class="link help-link" id="rv-help">New here? How Periop Drug Bag works</button>
+        <div class="vid-row">${vidBtn(GENERAL_VIDEO.id, GENERAL_VIDEO.title)}</div>
         <div class="today-row">
           <span class="tr-streak ${st.met ? "on" : ""}">${flame}<b>${st.cur ? `${st.cur}-day streak` : "No streak yet"}</b></span>
           <span class="tr-today"><b>${Math.min(st.n, st.goal)} of ${st.goal}</b> today</span>
@@ -3930,7 +3987,7 @@ function startMusic() {
 }
 function syncMusic() {
   const a = $("#lobbyMusic"); if (!a) return;
-  const want = music.on && music.lobby && !document.hidden;
+  const want = music.on && music.lobby && !music.video && !document.hidden;
   if (want && a.paused) startMusic();
   else if (!want && !a.paused) a.pause();
   paintMusicBtn();
@@ -3951,7 +4008,7 @@ function initMusic() {
     store.set("music", music.on); paintMusicBtn();
   };
   // retry on every kind of real tap or key press (iPhones only count some of them)
-  const unlock = e => { if (e && e.target && e.target.closest && e.target.closest("#musicBtn")) return; if (music.on && music.lobby && !musicPlaying()) startMusic(); };
+  const unlock = e => { if (e && e.target && e.target.closest && e.target.closest("#musicBtn")) return; if (music.on && music.lobby && !music.video && !musicPlaying()) startMusic(); };
   ["pointerup", "touchend", "click", "keydown"].forEach(ev => document.addEventListener(ev, unlock, true));
   document.addEventListener("visibilitychange", syncMusic);
   syncMusic();
@@ -4581,6 +4638,9 @@ function initSettings() {
 /* =============== HOW IT WORKS (the ? button in the header) =============== */
 function openHelp() {
   $("#helpBody").innerHTML = `
+    <div class="set-sec"><p class="lbl">Video · ${esc(GENERAL_VIDEO.title)}</p>
+      <p>A short explainer on giving any drug safely.</p>
+      <p>${vidBtn(GENERAL_VIDEO.id, GENERAL_VIDEO.title)}</p></div>
     <div class="set-sec"><p class="lbl">1 · Start here</p>
       <p>Add Periop Drug Bag to your home screen first, then always open it from the icon. On iPhones, the home screen app keeps its own progress, separate from Safari.</p>
       <p><b>Choose your drug groups.</b> Tap the button under the title (it says <b>All groups</b> to begin with), or open <b>Flashcards</b>. Tap the groups you're learning:</p>
