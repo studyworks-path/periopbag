@@ -2974,6 +2974,15 @@ function monographHTML(d, compact) {
 }
 
 /* =============== FLASHCARDS: spaced review + practice deck =============== */
+// Flashcard shortcuts (1–4 to rate, Space/Enter to flip) only count while that card is on screen,
+// and never while the student is typing in an answer box or other field. Before this, leaving a
+// revealed card unrated and typing a number in the Quiz rated the card and showed "Ka pai!".
+function cardKeysLive(play, e) {
+  if (e.defaultPrevented || e.ctrlKey || e.metaKey || e.altKey || e.isComposing) return false;
+  const t = e.target;
+  if (t && (t.isContentEditable || /^(INPUT|TEXTAREA|SELECT)$/.test(t.tagName))) return false;
+  return !!play && play.isConnected && play.getClientRects().length > 0 && !play.closest("[hidden]");
+}
 // learning order: the order the student chose, then any drugs not yet placed
 function learnOrder() {
   const ids = DRUGS.map(d => d.id); const saved = store.get("learn-order", []).filter(id => ids.includes(id));
@@ -3748,12 +3757,16 @@ function runCards(play, cards, opts) {
         next();
       };
       $$(".rate", play).forEach(b => b.onclick = () => rate(b.dataset.r));
-      const keys = e => { const k = { "1": "again", "2": "hard", "3": "good", "4": "easy" }[e.key]; if (k) { e.preventDefault(); rate(k); } };
+      const keys = e => {
+        if (!play.isConnected || !$("#rcRes", play)) return document.removeEventListener("keydown", keys);
+        if (!cardKeysLive(play, e)) return;
+        const k = { "1": "again", "2": "hard", "3": "good", "4": "easy" }[e.key]; if (k) { e.preventDefault(); rate(k); }
+      };
       document.addEventListener("keydown", keys);
       const sg = $(".rate.sug", play) || $(".rate.good", play); sg.focus({ preventScroll: true });
     };
     if (flip) { const fb = $("#rcFlip", play); fb.onclick = () => reveal(false);
-      const fk = e => { if (!document.body.contains(fb) || !fb.isConnected) return document.removeEventListener("keydown", fk); if (e.key === " " || e.key === "Enter") { if (document.activeElement === fb) return; e.preventDefault(); document.removeEventListener("keydown", fk); reveal(false); } };
+      const fk = e => { if (!document.body.contains(fb) || !fb.isConnected) return document.removeEventListener("keydown", fk); if (!cardKeysLive(play, e)) return; if (e.key === " " || e.key === "Enter") { if (document.activeElement === fb) return; e.preventDefault(); document.removeEventListener("keydown", fk); reveal(false); } };
       document.addEventListener("keydown", fk); return; }
     $("#rcCheck", play).onclick = () => { if (!inp.value.trim()) return inp.focus(); reveal(false); };
     $("#rcShow", play).onclick = () => reveal(true);
@@ -4534,7 +4547,7 @@ function kbPress(k) {
   f.dispatchEvent(new Event("input", { bubbles: true }));
 }
 function kbShow(f) {
-  KB.field = f;
+  KB.field = f; KB.typing = false;
   const ret = $('.kb-enter', KB.el); ret.textContent = f.tagName === "TEXTAREA" ? "Check ↵" : "Enter ↵";
   if (KB.el.hidden) { KB.el.hidden = false; document.body.classList.add("kb-open"); }
   document.documentElement.style.setProperty("--kbh", KB.el.offsetHeight + "px");
@@ -4543,9 +4556,15 @@ function kbShow(f) {
     if (r.bottom + 150 > room || r.top < 60) window.scrollBy({ top: r.top - Math.max(70, room - r.height - 170), behavior: "smooth" });
   });
 }
-function kbHide() {
-  if (!KB.el || KB.el.hidden) return;
-  KB.el.hidden = true; document.body.classList.remove("kb-open"); KB.field = null; clearTimeout(KB.rep);
+// keepSpace: they've started typing on a real keyboard, so hide ours but keep the room it took
+// until they leave the answer box. Taking the room away mid-answer shrank the page and the
+// browser jumped to its new bottom, out of sight of the question.
+function kbHide(keepSpace) {
+  if (!KB.el) return;
+  clearTimeout(KB.rep);
+  KB.el.hidden = true;
+  if (keepSpace) { KB.typing = true; return; }
+  document.body.classList.remove("kb-open"); KB.field = null; KB.typing = false;
 }
 function kbSwitch(mode, refocus) {
   store.set("kb-mode", mode); KB.on = mode === "app";
@@ -4556,11 +4575,11 @@ function initKeyboard() {
   kbBuild();
   KB.on = kbMode() === "app";
   kbApply();
-  new MutationObserver(ms => { if (!KB.on) return; ms.forEach(m => m.addedNodes.forEach(n => { if (n.nodeType === 1) kbApply(n); })); }).observe(document.body, { childList: true, subtree: true });
+  new MutationObserver(ms => { if (KB.field && !KB.field.isConnected) kbHide(); if (!KB.on) return; ms.forEach(m => m.addedNodes.forEach(n => { if (n.nodeType === 1) kbApply(n); })); }).observe(document.body, { childList: true, subtree: true });
   document.addEventListener("focusin", e => { if (KB.on && isKbField(e.target) && !e.target.readOnly) kbShow(e.target); });
   document.addEventListener("focusout", () => setTimeout(() => { const a = document.activeElement; if (!(KB.on && isKbField(a) && !a.readOnly)) kbHide(); else if (a !== KB.field) kbShow(a); }, 30));
   // a physical keyboard press means they don't need the on-screen one right now
-  document.addEventListener("keydown", e => { if (e.isTrusted && KB.field && e.key.length === 1) kbHide(); }, true);
+  document.addEventListener("keydown", e => { if (e.isTrusted && KB.field && e.key.length === 1 && !KB.el.hidden) kbHide(true); }, true);
 }
 
 /* =============== SETTINGS (gear button in the header) =============== */
