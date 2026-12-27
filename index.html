@@ -3545,6 +3545,18 @@ document.addEventListener("DOMContentLoaded", () => {
 
 </script>
 <script>
+/* ================= Sound alongside other apps =================
+   By default a phone gives a web page's sound the speaker and pauses Spotify or Apple Music,
+   even for a short game sound. "ambient" asks to mix with whatever is already playing
+   (iPhone and iPad, iOS 16.4 and later; other browsers ignore it). Ambient sound also
+   follows the silent switch, so "Periop Drug Bag only" in Settings switches back to "playback". */
+function soundMix() { return store.get("sound-mix", true) !== false; }
+function applyAudioSession() {
+  try { if (navigator.audioSession) navigator.audioSession.type = soundMix() ? "ambient" : "playback"; } catch (e) {}
+}
+applyAudioSession();
+</script>
+<script>
 /* ===================== Review cards =====================
    One card per section of each drug. Students type what they
    remember, the app ticks/crosses each item and shows the CPG answer,
@@ -4594,6 +4606,9 @@ function openSettings() {
     <div class="set-sec"><p class="lbl">Keyboard for typed answers</p>
       ${seg("setkb", kbMode(), [["app", "App keyboard"], ["phone", "Phone keyboard"]])}
       <p class="small">The app keyboard is smaller, so the question stays on screen while you type.</p></div>
+    <div class="set-sec"><p class="lbl">Sound with other music</p>
+      ${seg("setmix", soundMix() ? "mix" : "solo", [["mix", "Keep my music playing"], ["solo", "Periop Drug Bag only"]])}
+      <p class="small">Keep my music playing lets Spotify or Apple Music carry on while you use Periop Drug Bag and its games. Periop Drug Bag's sounds play over the top, and they stay quiet when your phone is on silent. Periop Drug Bag only pauses your other music whenever Periop Drug Bag makes a sound. You can turn Periop Drug Bag's own music off with the music button.</p></div>
     <div class="set-sec"><p class="lbl">Reading</p>
       ${seg("setread", READ.style(), [["std", "Standard text"], ["dys", "Dyslexia-friendly"]])}
       ${READ.style() === "dys" ? `<p class="small set-sub">Font</p>${seg("setfont", READ.font(), [["lexend", "Lexend"], ["od", "OpenDyslexic"]])}` : ""}
@@ -4618,6 +4633,7 @@ function openSettings() {
       <div class="row"><button class="link danger" id="setReset">Reset review progress</button><span id="setConfirm" hidden>Are you sure? <button class="btn small-btn" id="setYes">Yes, reset</button> <button class="link" id="setNo">Cancel</button></span></div>
       <p class="small">Clears your review schedule, medals and level on this device. Your streak stays. Progress is saved in this browser only.</p></div>`;
   const refresh = () => { const v = currentView(); if (v === "review" && $("#review")._home && !$("#rv-play")) $("#review")._home(); if (v === "flashcards" && $("#flashcards")._menu && !$(".setup", $("#flashcards")).hidden) $("#flashcards")._menu(); };
+  $$('input[name="setmix"]').forEach(i => i.onchange = () => { store.set("sound-mix", i.value === "mix"); applyAudioSession(); toast(i.value === "mix" ? "Your music will keep playing alongside Periop Drug Bag." : "Periop Drug Bag will pause other music while it plays sound."); });
   $$('input[name="setkb"]').forEach(i => i.onchange = () => { kbSwitch(i.value, false); toast(i.value === "app" ? "Typed answers will use the app keyboard." : "Typed answers will use your phone's keyboard."); });
   const nm = $("#setname");
   const saveName = () => {
